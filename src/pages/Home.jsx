@@ -23,8 +23,8 @@ export default function Home() {
     <main className="receipt receipt-enter">
       <div className="brand">
         <span className="brand-kicker">PERSONAL DESSERT JOURNAL</span>
-        <h1>bread<br/>new day</h1>
-        <p>오늘도 달콤한 하루</p>
+        <h1>Bread<br/>New Day!</h1>
+        <p>새로운 날! 새로운 디저트!</p>
       </div>
       <Header title={pivotDate.getFullYear() + '년 ' + (pivotDate.getMonth() + 1) + '월'}
         leftChild={<Button text="‹" type="MONTH" label="이전 달" onClick={() => moveMonth(-1)} />}

@@ -111,7 +111,7 @@ const DiaryList = ({ data = [], pivotDate }) => {
             </div>
 
             <div className="empty-message">
-              <h3>아직 달콤한 기록이 없어요</h3>
+              <h3>아직 작성된 기록이 없어요!</h3>
 
               <p>
                 오늘의 첫 디저트를 기록해 보세요
