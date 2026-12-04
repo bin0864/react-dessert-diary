@@ -1,16 +1,17 @@
-# React + Vite
+# bread new day
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+매일의 디저트 경험을 영수증으로 기록하는 React 프로젝트
 
-Currently, two official plugins are available:
+```bash
+npm install
+npm run dev
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 기능
+월별 조회, 정렬, 디저트 등록·상세·수정·삭제, 별점 및 월별 만족도, 반응형 영수증 UI
 
-## React Compiler
+## 학습 범위
+emotionDiary의 4-new 브랜치를 기준으로 Context API, useReducer, React Router, 공통 Editor와 Viewer, useDiary 커스텀 훅을 활용합니다
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+현재는 mockData 기반으로 실행되며 새로고침 시 초기화됩니다
+디저트 사진은 임시 외부 URL을 사용하며 통일된 실사 누끼 이미지로 교체할 수 있습니다
