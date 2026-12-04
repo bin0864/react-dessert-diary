@@ -1,8 +1,18 @@
-import { useParams, useNavigate } from 'react-router-dom'
+import { useParams, useNavigate, Navigate } from 'react-router-dom'
 import Header from '../component/Header'
 import Button from '../component/Button'
+import Viewer from '../component/Viewer'
+import useDiary from '../hooks/useDiary'
+
 export default function Diary() {
   const { id } = useParams()
   const nav = useNavigate()
-  return <main className="receipt placeholder"><Header title="디저트 기록" leftChild={<Button text="‹" label="메인으로" onClick={() => nav('/')} />} /><p>기록 번호 {id}</p><p>상세 화면은 다음 실습에서 구현할 예정입니다.</p></main>
+  const item = useDiary(id)
+  if (!item) return <Navigate to="/" replace />
+  return (
+    <main className="receipt detail-receipt">
+      <Header title="디저트 기록" leftChild={<Button text="‹" type="MONTH" label="뒤로가기" onClick={() => nav('/', { state: { month: item.createDate } })} />} rightChild={<Button text="EDIT" type="EDIT" label="기록 수정" onClick={() => nav('/edit/' + id)} />} />
+      <Viewer item={item} />
+    </main>
+  )
 }

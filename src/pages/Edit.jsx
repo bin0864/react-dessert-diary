@@ -1,8 +1,32 @@
-import { useParams, useNavigate } from 'react-router-dom'
+import { useContext } from 'react'
+import { useNavigate, useParams, Navigate } from 'react-router-dom'
+import { DiaryDispatchContext } from '../App'
 import Header from '../component/Header'
 import Button from '../component/Button'
+import Editor from '../component/Editor'
+import useDiary from '../hooks/useDiary'
+
 export default function Edit() {
   const { id } = useParams()
   const nav = useNavigate()
-  return <main className="receipt placeholder"><Header title="기록 수정" leftChild={<Button text="‹" label="메인으로" onClick={() => nav('/')} />} /><p>기록 번호 {id}</p><p>수정 화면은 다음 실습에서 구현할 예정입니다.</p></main>
+  const item = useDiary(id)
+  const { onUpdate, onDelete } = useContext(DiaryDispatchContext)
+  if (!item) return <Navigate to="/" replace />
+  const onSubmit = input => {
+    if (!window.confirm('기록을 수정할까요?')) return
+    onUpdate(id, input)
+    nav('/', { replace: true, state: { month: input.createDate } })
+  }
+  const remove = () => {
+    if (!window.confirm('이 디저트 기록을 삭제할까요?')) return
+    onDelete(id)
+    nav('/', { replace: true, state: { month: item.createDate } })
+  }
+  return (
+    <main className="receipt form-receipt">
+      <Header title="기록 수정" leftChild={<Button text="‹" type="MONTH" label="뒤로가기" onClick={() => nav('/diary/' + id)} />} rightChild={<Button text="삭제" type="DELETE" onClick={remove} />} />
+      <div className="page-intro"><span className="eyebrow">RECEIPT NO {String(id).padStart(4, '0')}</span><h1>Edit Day</h1><p>기억하고 싶은 순간을 다시 정리해 보세요</p></div>
+      <Editor key={id} initData={item} onSubmit={onSubmit} />
+    </main>
+  )
 }
