@@ -1,1 +1,194 @@
-.ReceiptSummary{padding-top:28px}.summary-line{display:flex;align-items:center;justify-content:space-between;font:12px var(--mono);margin-bottom:13px}.summary-line strong{font-size:14px;font-weight:500}.happiness{border-top:1px dashed var(--ink);display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:23px;padding:25px 0 28px}.happiness>div:first-child>span{font:12px var(--mono);letter-spacing:.25px}.happiness-number{display:block;font-family:var(--mono);font-size:clamp(32px,8vw,45px);line-height:1.25;letter-spacing:-2px;font-weight:500;margin-top:5px}.happiness p{font-size:12px;color:var(--muted);margin:5px 0 0}.mood-sticker{background:var(--lemon);border-radius:50%;transform:rotate(-9deg);outline:1px solid var(--ink);outline-offset:-5px;min-width:114px;padding:19px 12px;display:flex;flex-direction:column;align-items:center;gap:3px;white-space:nowrap}.mood-sticker small{font:8px var(--mono);letter-spacing:.6px}.mood-sticker b{font:800 14px 'Manrope',sans-serif}.receipt-footer{border-top:1px solid var(--line);padding-top:24px;text-align:center;color:var(--muted);font:10px var(--mono);letter-spacing:.5px}.barcode{width:126px;height:29px;margin:0 auto 12px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 13px)}.receipt-footer p{margin:8px 0 0;font-size:10px}@media(max-width:340px){.mood-sticker{min-width:94px;padding:15px 9px}.mood-sticker b{font-size:12px}.mood-sticker small{font-size:7px}}
+
+.ReceiptSummary {
+    padding-top: 40px;
+}
+
+/* 월별 합계 */
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 15px;
+
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.2px;
+}
+
+.summary-line strong {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* 월별 만족도 */
+
+.happiness {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 16px;
+
+    margin-top: 26px;
+    padding: 30px 0 34px;
+
+    border-top: 1px dashed var(--ink);
+}
+
+.happiness > div:first-child > span {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.5px;
+}
+
+.happiness-number {
+    display: block;
+
+    margin-top: 10px;
+
+    font-family: var(--mono);
+    font-size: clamp(32px, 8vw, 44px);
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -2px;
+}
+
+.happiness p {
+    margin: 10px 0 0;
+
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* 만족도 스티커 */
+
+.mood-sticker {
+    min-width: 116px;
+    padding: 20px 14px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+
+    background: var(--lemon);
+    border-radius: 50%;
+
+    outline: 1px solid var(--ink);
+    outline-offset: -5px;
+
+    transform: rotate(-9deg);
+    white-space: nowrap;
+
+    transition: transform 0.25s ease;
+}
+
+.mood-sticker:hover {
+    transform: rotate(0deg);
+}
+
+.mood-sticker small {
+    font-family: var(--mono);
+    font-size: 8px;
+    letter-spacing: 0.6px;
+}
+
+.mood-sticker b {
+    font-family: 'Manrope', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+/* 영수증 하단 */
+
+.receipt-footer {
+    border-top: 1px solid var(--line);
+
+    padding-top: 30px;
+    padding-bottom: 6px;
+
+    text-align: center;
+
+    font-family: var(--mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+}
+
+/* 바코드 */
+
+.barcode {
+    width: 126px;
+    height: 29px;
+
+    margin: 0 auto 14px;
+
+    background: repeating-linear-gradient(
+        90deg,
+        var(--ink) 0 2px,
+        transparent 2px 4px,
+        var(--ink) 4px 5px,
+        transparent 5px 8px,
+        var(--ink) 8px 11px,
+        transparent 11px 13px
+    );
+}
+
+.receipt-footer p {
+    margin: 10px 0 0;
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+/* 모바일 반응형 */
+
+@media (max-width: 480px) {
+
+    .ReceiptSummary {
+        padding-top: 32px;
+    }
+
+    .summary-line {
+        margin-bottom: 12px;
+        font-size: 11px;
+    }
+
+    .summary-line strong {
+        font-size: 13px;
+    }
+
+    .happiness {
+        margin-top: 22px;
+        padding: 26px 0 30px;
+        gap: 10px;
+    }
+
+    .happiness-number {
+        font-size: 34px;
+    }
+
+    .happiness p {
+        font-size: 11px;
+    }
+
+    .mood-sticker {
+        min-width: 100px;
+        padding: 17px 10px;
+    }
+
+    .mood-sticker small {
+        font-size: 7px;
+    }
+
+    .mood-sticker b {
+        font-size: 12px;
+    }
+
+    .receipt-footer {
+        padding-top: 24px;
+    }
+}
