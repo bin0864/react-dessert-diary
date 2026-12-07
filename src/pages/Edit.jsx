@@ -1,9 +1,9 @@
 import { useContext } from 'react'
 
 import {
-  useNavigate,
-  useParams,
-  Navigate
+    useNavigate,
+    useParams,
+    Navigate
 } from 'react-router-dom'
 
 import { DiaryDispatchContext } from '../App'
@@ -16,101 +16,116 @@ import Receipt from '../component/Receipt'
 import useDiary from '../hooks/useDiary'
 import useTitle from '../hooks/useTitle'
 
-export default function Edit() {
+const Edit = () => {
 
-  const { id } = useParams()
-  const nav = useNavigate()
+    const { id } = useParams()
 
-  const item = useDiary(id)
+    const nav = useNavigate()
 
-  const { onUpdate, onDelete } = useContext(
-    DiaryDispatchContext
-  )
+    // 기존 디저트 기록 불러오기
+    const item = useDiary(id)
 
-  useTitle('기록 수정 | Bread New Day!')
+    const { onUpdate, onDelete } = useContext(
+        DiaryDispatchContext
+    )
 
-  if (!item) {
-    return <Navigate to="/" replace />
-  }
+    // 브라우저 탭 제목
+    useTitle('기록 수정 | Bread New Day!')
 
-  // 기록 수정
-  const onSubmit = (input) => {
-
-    if (!window.confirm('기록을 수정할까요?')) {
-      return
+    // 존재하지 않는 기록
+    if (!item) {
+        return <Navigate to="/" replace />
     }
 
-    onUpdate(id, input)
+    // 디저트 기록 수정
+    const onSubmit = (input) => {
 
-    nav('/', {
-      replace: true,
-      state: {
-        month: input.createDate
-      }
-    })
-  }
+        if (!window.confirm('기록을 수정할까요?')) {
+            return
+        }
 
-  // 기록 삭제
-  const remove = () => {
+        onUpdate(id, input)
 
-    if (!window.confirm('이 디저트 기록을 삭제할까요?')) {
-      return
+        nav('/', {
+            replace: true,
+            state: {
+                month: input.createDate
+            }
+        })
     }
 
-    onDelete(id)
+    // 디저트 기록 삭제
+    const remove = () => {
 
-    nav('/', {
-      replace: true,
-      state: {
-        month: item.createDate
-      }
-    })
-  }
-
-  return (
-    <Receipt className="form-receipt">
-
-      <Header
-        title="기록 수정"
-
-        leftChild={
-          <Button
-            text="‹"
-            type="MONTH"
-            label="뒤로가기"
-            onClick={() => nav('/diary/' + id)}
-          />
+        if (!window.confirm(
+            '이 디저트 기록을 삭제할까요?'
+        )) {
+            return
         }
 
-        rightChild={
-          <Button
-            text="삭제"
-            type="DELETE"
-            onClick={remove}
-          />
-        }
-      />
+        onDelete(id)
 
-      <div className="page-intro">
+        nav('/', {
+            replace: true,
+            state: {
+                month: item.createDate
+            }
+        })
+    }
 
-        <span className="eyebrow">
-          RECEIPT NO {String(id).padStart(4, '0')}
-        </span>
+    return (
+        <Receipt className="form-receipt">
 
-        <h1>Edit Day</h1>
+            {/* 상단 헤더 */}
+            <Header
+                title="기록 수정"
 
-        <p>
-          기억하고 싶은 순간을 다시 정리해 보세요
-        </p>
+                leftChild={
+                    <Button
+                        text="‹"
+                        type="MONTH"
+                        label="뒤로가기"
+                        onClick={() =>
+                            nav('/diary/' + id)
+                        }
+                    />
+                }
 
-      </div>
+                rightChild={
+                    <Button
+                        text="삭제"
+                        type="DELETE"
+                        onClick={remove}
+                    />
+                }
+            />
 
-      <Editor
-        key={id}
-        initData={item}
-        onSubmit={onSubmit}
-      />
+            {/* 페이지 제목 */}
+            <div className="page-intro">
 
-    </Receipt>
-  )
+                <span className="eyebrow">
+                    RECEIPT NO {
+                        String(id).padStart(4, '0')
+                    }
+                </span>
+
+                <h1>EDIT</h1>
+
+                <p>
+                    기억하고 싶은 순간을 다시 정리해 보세요
+                </p>
+
+            </div>
+
+            {/* 기존 기록 수정 */}
+            <Editor
+                key={id}
+                initData={item}
+                onSubmit={onSubmit}
+            />
+
+        </Receipt>
+    )
 }
+
+export default Edit

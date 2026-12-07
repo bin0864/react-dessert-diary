@@ -1,8 +1,8 @@
 import { useContext } from 'react'
 
 import {
-  useNavigate,
-  useLocation
+    useNavigate,
+    useLocation
 } from 'react-router-dom'
 
 import { DiaryDispatchContext } from '../App'
@@ -14,65 +14,73 @@ import Receipt from '../component/Receipt'
 
 import useTitle from '../hooks/useTitle'
 
-export default function New() {
+const New = () => {
 
-  useTitle('새로운 기록 | Bread New Day!')
+    useTitle('새로운 기록 | Bread New Day!')
 
-  const nav = useNavigate()
-  const location = useLocation()
+    const nav = useNavigate()
+    const location = useLocation()
 
-  const { onCreate } = useContext(
-    DiaryDispatchContext
-  )
+    const { onCreate } = useContext(
+        DiaryDispatchContext
+    )
 
-  const onSubmit = (input) => {
+    // 새로운 디저트 기록 작성
+    const onSubmit = (input) => {
 
-    onCreate(input)
+        onCreate(input)
 
-    nav('/', {
-      replace: true,
-      state: {
-        month: input.createDate
-      }
-    })
-  }
-
-  return (
-    <Receipt className="form-receipt">
-
-      <Header
-        title="새로운 기록"
-
-        leftChild={
-          <Button
-            text="‹"
-            type="MONTH"
-            label="뒤로가기"
-            onClick={() =>
-              nav('/', {
-                state: location.state
-              })
+        nav('/', {
+            replace: true,
+            state: {
+                month: input.createDate
             }
-          />
-        }
-      />
+        })
+    }
 
-      <div className="page-intro">
+    return (
+        <Receipt className="form-receipt">
 
-        <span className="eyebrow">
-          ORDER SHEET
-        </span>
+            {/* 상단 헤더 */}
+            <Header
+                title="새로운 기록"
 
-        <h1>New Day</h1>
+                leftChild={
+                    <Button
+                        text="‹"
+                        type="MONTH"
+                        label="뒤로가기"
+                        onClick={() =>
+                            nav('/', {
+                                state: location.state
+                            })
+                        }
+                    />
+                }
+            />
 
-        <p>
-          오늘의 디저트를 기록해 보세요
-        </p>
+            {/* 페이지 제목 */}
+            <div className="page-intro">
 
-      </div>
+                <span className="eyebrow">
+                    ORDER SHEET
+                </span>
 
-      <Editor onSubmit={onSubmit} />
+                <h1>NEW</h1>
 
-    </Receipt>
-  )
+                <p>
+                    오늘의 디저트를 기록해 보세요
+                </p>
+
+            </div>
+
+            {/* 디저트 기록 입력 */}
+            <Editor
+                onSubmit={onSubmit}
+            />
+
+        </Receipt>
+    )
 }
+
+export default New

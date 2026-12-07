@@ -8,7 +8,6 @@
 
 .summary-rows {
     display: grid;
-
     gap: 15px;
 }
 
@@ -25,7 +24,6 @@
     gap: 4px;
 
     font: 400 13px var(--mono);
-
     color: var(--ink);
 }
 
@@ -49,7 +47,6 @@
 /* 결산 숫자 */
 .summary-value {
     font-weight: 500;
-
     font-variant-numeric: tabular-nums;
 }
 
@@ -81,7 +78,6 @@
     margin: 0 0 15px;
 
     font: 400 12px var(--mono);
-
     letter-spacing: 2px;
 }
 
@@ -167,8 +163,8 @@
 .mood-sticker {
     position: absolute;
 
-    /* 기존보다 22px 위로 이동 */
-    top: -19px;
+    /* 스티커 위치 위로 이동 */
+    top: -38px;
     right: 0;
 
     z-index: 2;
@@ -225,7 +221,7 @@
     letter-spacing: 0.7px;
 }
 
-/* 스티커 hover */
+/* 스티커 마우스 오버 */
 @media (hover: hover) {
 
     .mood-sticker:hover {
@@ -257,7 +253,6 @@
     margin-top: 21px;
 
     font-size: 13px;
-
     letter-spacing: 3px;
 
     color: var(--ink);
@@ -317,13 +312,12 @@
         height: 44px;
     }
 
-    /* 스티커 */
+    /* 모바일 스티커 */
     .mood-sticker {
         width: 144px;
         height: 82px;
 
-        /* 모바일에서도 위쪽으로 이동 */
-        top: -18px;
+        top: -28px;
         right: 0;
     }
 
@@ -366,7 +360,7 @@
         width: 126px;
         height: 76px;
 
-        top: -18px;
+        top: -24px;
     }
 
     .mood-sticker b {
