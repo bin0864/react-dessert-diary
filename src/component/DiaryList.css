@@ -180,3 +180,126 @@
         transition: none;
     }
 }
+
+/* 메뉴와 검색창 간격 */
+.DiaryList .menu-bar {
+    margin-bottom: 12px;
+}
+
+/* 검색창 */
+.DiaryList .search-bar {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    min-height: 46px;
+    margin-bottom: 30px;
+    padding: 0 14px;
+
+    background-color: transparent;
+
+    border: 1px solid var(--line);
+    border-radius: 3px;
+
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+/* 검색 아이콘 */
+.DiaryList .search-icon {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+
+    color: var(--muted);
+}
+
+/* 검색 입력창 */
+.DiaryList .search-bar input {
+    width: 100%;
+    min-width: 0;
+
+    padding: 13px 0;
+
+    background-color: transparent;
+    color: var(--ink);
+
+    border: none;
+    outline: none;
+
+    font-size: 13px;
+}
+
+/* 검색어 안내 */
+.DiaryList .search-bar input::placeholder {
+    color: var(--placeholder);
+}
+
+/* 검색창 선택 */
+.DiaryList .search-bar:focus-within {
+    border-color: var(--ink);
+}
+
+/* 검색어 삭제 */
+.DiaryList .clear-search {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 26px;
+    height: 26px;
+
+    padding: 0;
+
+    background: transparent;
+    border: none;
+
+    color: var(--muted);
+    font-size: 23px;
+
+    cursor: pointer;
+}
+
+.DiaryList .clear-search:hover {
+    color: var(--ink);
+}
+
+/* 전체 기록 보기 */
+.DiaryList .reset-search {
+    margin-top: 8px;
+
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid var(--ink);
+
+    padding: 5px 0;
+
+    color: var(--ink);
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* 다크모드 검색창 */
+html.dark .DiaryList .search-bar {
+    background-color: var(--soft);
+}
+
+/* 모바일 */
+@media (max-width: 480px) {
+
+    .DiaryList .search-bar {
+        margin-bottom: 24px;
+        padding: 0 12px;
+    }
+
+    .DiaryList .search-bar input {
+        font-size: 12px;
+    }
+
+    .DiaryList .menu-bar {
+        margin-bottom: 10px;
+    }
+}

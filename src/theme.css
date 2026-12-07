@@ -1,0 +1,157 @@
+/* 영수증 전체 */
+.receipt {
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+/* 로딩 */
+.loading-message {
+    text-align: center;
+    padding: 100px 20px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* 저장 오류 */
+.storage-error {
+    max-width: 600px;
+    margin: 0 auto 14px;
+    color: var(--error);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* 노란색 버튼의 글자색 유지 */
+.Button.POSITIVE {
+    color: var(--accent-ink);
+}
+
+/* 만족도 스티커 */
+.mood-sticker {
+    color: var(--accent-ink);
+    outline-color: var(--accent-ink);
+}
+
+/* 입력창 */
+.Editor input,
+.Editor textarea {
+    border-color: var(--input-border);
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+/* Placeholder */
+.Editor input::placeholder,
+.Editor textarea::placeholder {
+    color: var(--placeholder);
+}
+
+/* 디저트 선택 카드 */
+.DessertItem {
+    background-color: var(--soft);
+}
+
+/* 선택한 디저트 */
+.DessertItem.selected {
+    background-color: var(--lemon);
+    color: var(--accent-ink);
+    border-color: var(--accent-ink);
+}
+
+/* 입력 오류 */
+.form-error {
+    color: var(--error);
+}
+
+/* 다크모드 일반 버튼 */
+html.dark .Button {
+    border-color: var(--line);
+}
+
+html.dark .Button:hover {
+    background-color: var(--soft);
+}
+
+/* 다크모드 등록 버튼 */
+html.dark .Button.POSITIVE {
+    background-color: var(--lemon);
+    border-color: var(--lemon);
+    color: var(--accent-ink);
+}
+
+html.dark .Button.POSITIVE:hover {
+    background-color: #f2d634;
+    border-color: #f2d634;
+}
+
+/* 다크모드 월 이동 버튼 */
+html.dark .Button.MONTH {
+    border: none;
+}
+
+/* 다크모드 수정 버튼 */
+html.dark .Button.EDIT:hover {
+    color: var(--accent-ink);
+    background-color: var(--lemon);
+}
+
+/* 다크모드 삭제 버튼 */
+html.dark .Button.DELETE:hover {
+    background-color: #a74b3c;
+    border-color: #a74b3c;
+    color: white;
+}
+
+/* 정렬 선택 */
+html.dark .DiaryList select {
+    background-color: var(--soft);
+    color: var(--ink);
+}
+
+/* 디저트 목록 이미지 배경 */
+html.dark .DiaryItem .img-section {
+    background-color: #35362d;
+}
+
+/* 디저트 입력창 */
+html.dark .Editor input,
+html.dark .Editor textarea {
+    background-color: var(--soft);
+    border-color: var(--input-border);
+    color: var(--ink);
+}
+
+/* 선택하지 않은 디저트 */
+html.dark .DessertItem:not(.selected) {
+    background-color: var(--soft);
+}
+
+html.dark .DessertItem:not(.selected):hover {
+    background-color: #3b3c32;
+}
+
+html.dark .DessertItem.selected {
+    background-color: var(--lemon);
+    color: var(--accent-ink);
+    border-color: var(--lemon);
+}
+
+/* 다크모드 별점 */
+html.dark .rating-stars .filled,
+html.dark .DiaryItem .rating {
+    color: var(--lemon);
+}
+
+html.dark .rating-stars button:not(.filled),
+html.dark .DiaryItem .unfilled {
+    color: #858578;
+}
+
+/* 빈 화면 영수증 그래픽 */
+html.dark .empty-paper {
+    background-color: #35362d;
+    color: var(--ink);
+}

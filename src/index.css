@@ -1,3 +1,117 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700&display=swap');
-:root{font-family:'Noto Sans KR',system-ui,sans-serif;color:#24241f;background:#f2ebc6;font-synthesis:none;--butter:#f2ebc6;--ivory:#fffcf5;--ink:#24241f;--lemon:#fbe34e;--line:#ddd9cd;--muted:#68685f;--mono:'DM Mono',Consolas,monospace;color-scheme:light}
-*{box-sizing:border-box}body{margin:0;min-width:280px}button,select,input,textarea{font:inherit;color:inherit}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}a{color:inherit}::selection{background:var(--lemon)}#root{min-height:100svh;padding:56px 20px 64px}@media(max-width:480px){#root{padding:20px 12px 32px}}
+
+/* 라이트 모드 */
+:root {
+    font-family: 'Noto Sans KR', system-ui, sans-serif;
+    font-synthesis: none;
+    color-scheme: light;
+
+    --butter: #f2ebc6;
+    --ivory: #fffcf5;
+    --ink: #24241f;
+    --lemon: #fbe34e;
+    --line: #ddd9cd;
+    --muted: #68685f;
+
+    --soft: #f7f4eb;
+    --input-border: #cbc7ba;
+    --placeholder: #898579;
+    --accent-ink: #24241f;
+    --error: #8e3525;
+
+    --mono: 'DM Mono', Consolas, monospace;
+
+    color: var(--ink);
+    background-color: var(--butter);
+}
+
+/* 다크 모드 */
+:root.dark {
+    color-scheme: dark;
+
+    --butter: #171815;
+    --ivory: #242520;
+    --ink: #f4f0df;
+    --lemon: #fbe34e;
+    --line: #414238;
+    --muted: #b6b5a6;
+
+    --soft: #30312b;
+    --input-border: #505147;
+    --placeholder: #a09f91;
+    --accent-ink: #24241f;
+    --error: #ffad98;
+}
+
+/* 공통 */
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    min-height: 100%;
+}
+
+body {
+    min-width: 280px;
+
+    background-color: var(--butter);
+    color: var(--ink);
+
+    transition:
+        background-color 0.3s ease,
+        color 0.3s ease;
+}
+
+button,
+select,
+input,
+textarea {
+    font: inherit;
+    color: inherit;
+}
+
+button:focus-visible,
+select:focus-visible,
+a:focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--placeholder);
+}
+
+a {
+    color: inherit;
+}
+
+::selection {
+    background-color: var(--lemon);
+    color: var(--accent-ink);
+}
+
+#root {
+    min-height: 100svh;
+    padding: 40px 20px 64px;
+}
+
+@media (max-width: 480px) {
+
+    #root {
+        padding: 20px 12px 32px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
