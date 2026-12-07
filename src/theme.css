@@ -1,157 +1,211 @@
-/* 영수증 전체 */
-.receipt {
-    transition:
-        background-color 0.3s ease,
-        color 0.3s ease;
-}
+/* =================================
+   공통 버튼
+================================= */
 
-/* 로딩 */
-.loading-message {
-    text-align: center;
-    padding: 100px 20px;
-    color: var(--muted);
+.receipt .Button {
     font-size: 14px;
-}
-
-/* 저장 오류 */
-.storage-error {
-    max-width: 600px;
-    margin: 0 auto 14px;
-    color: var(--error);
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-/* 노란색 버튼의 글자색 유지 */
-.Button.POSITIVE {
-    color: var(--accent-ink);
-}
-
-/* 만족도 스티커 */
-.mood-sticker {
-    color: var(--accent-ink);
-    outline-color: var(--accent-ink);
-}
-
-/* 입력창 */
-.Editor input,
-.Editor textarea {
-    border-color: var(--input-border);
     transition:
-        background-color 0.25s ease,
-        color 0.25s ease,
-        border-color 0.25s ease;
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
 }
 
-/* Placeholder */
-.Editor input::placeholder,
-.Editor textarea::placeholder {
-    color: var(--placeholder);
-}
-
-/* 디저트 선택 카드 */
-.DessertItem {
-    background-color: var(--soft);
-}
-
-/* 선택한 디저트 */
-.DessertItem.selected {
-    background-color: var(--lemon);
-    color: var(--accent-ink);
-    border-color: var(--accent-ink);
-}
-
-/* 입력 오류 */
-.form-error {
-    color: var(--error);
-}
-
-/* 다크모드 일반 버튼 */
-html.dark .Button {
-    border-color: var(--line);
-}
-
-html.dark .Button:hover {
-    background-color: var(--soft);
-}
-
-/* 다크모드 등록 버튼 */
-html.dark .Button.POSITIVE {
-    background-color: var(--lemon);
-    border-color: var(--lemon);
-    color: var(--accent-ink);
-}
-
-html.dark .Button.POSITIVE:hover {
-    background-color: #f2d634;
-    border-color: #f2d634;
-}
-
-/* 다크모드 월 이동 버튼 */
-html.dark .Button.MONTH {
+/* 월 이동 버튼 */
+.receipt .Button.MONTH {
+    font-size: 30px;
+    background: transparent;
+    color: var(--ink);
     border: none;
 }
 
-/* 다크모드 수정 버튼 */
-html.dark .Button.EDIT:hover {
-    color: var(--accent-ink);
-    background-color: var(--lemon);
+/* 수정 버튼 */
+.receipt .Button.EDIT {
+    font: 500 11px var(--mono);
 }
 
-/* 다크모드 삭제 버튼 */
-html.dark .Button.DELETE:hover {
-    background-color: #a74b3c;
-    border-color: #a74b3c;
-    color: white;
+/* 삭제 버튼 */
+.receipt .Button.DELETE {
+    font-size: 12px;
 }
 
-/* 정렬 선택 */
-html.dark .DiaryList select {
-    background-color: var(--soft);
+
+/* =================================
+   기본 버튼
+================================= */
+
+.receipt .Button.DEFAULT {
+    background: transparent;
     color: var(--ink);
+    border: 1px solid var(--ink);
 }
 
-/* 디저트 목록 이미지 배경 */
-html.dark .DiaryItem .img-section {
-    background-color: #35362d;
-}
 
-/* 디저트 입력창 */
-html.dark .Editor input,
-html.dark .Editor textarea {
-    background-color: var(--soft);
-    border-color: var(--input-border);
-    color: var(--ink);
-}
+/* =================================
+   등록 및 완료 버튼
+================================= */
 
-/* 선택하지 않은 디저트 */
-html.dark .DessertItem:not(.selected) {
-    background-color: var(--soft);
-}
-
-html.dark .DessertItem:not(.selected):hover {
-    background-color: #3b3c32;
-}
-
-html.dark .DessertItem.selected {
-    background-color: var(--lemon);
+.receipt .Button.POSITIVE {
+    background: var(--lemon);
     color: var(--accent-ink);
     border-color: var(--lemon);
 }
 
-/* 다크모드 별점 */
-html.dark .rating-stars .filled,
+.receipt .Button.POSITIVE:hover {
+    background: #f2d634;
+    border-color: #f2d634;
+}
+
+
+/* =================================
+   수정 버튼
+================================= */
+
+.receipt .Button.EDIT {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--ink);
+}
+
+.receipt .Button.EDIT:hover,
+.receipt .Button.EDIT:focus-visible {
+    background: var(--lemon);
+    color: var(--accent-ink);
+    border-color: var(--lemon);
+}
+
+
+/* =================================
+   삭제 버튼
+================================= */
+
+.receipt .Button.DELETE {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+.receipt .Button.DELETE:hover {
+    background: var(--ink);
+    color: var(--ivory);
+    border-color: var(--ink);
+}
+
+
+/* =================================
+   다크모드 공통 버튼
+================================= */
+
+html.dark .receipt .Button.DEFAULT,
+html.dark .receipt .Button.DELETE {
+    border-color: var(--line);
+}
+
+html.dark .receipt .Button.EDIT {
+    border-color: var(--ink);
+}
+
+html.dark .receipt .Button.EDIT:hover,
+html.dark .receipt .Button.EDIT:focus-visible {
+    border-color: var(--lemon);
+}
+
+html.dark .receipt .Button.MONTH {
+    background: transparent;
+    border: none;
+}
+
+html.dark .receipt .Button.DELETE:hover {
+    background: #a74b3c;
+    color: #ffffff;
+    border-color: #a74b3c;
+}
+
+
+/* =================================
+   기본 버튼 마우스 오버
+================================= */
+
+@media (hover: hover) {
+
+    .receipt .Button.DEFAULT:hover {
+        background: var(--soft);
+    }
+
+    .receipt .Button.MONTH:hover {
+        opacity: 0.65;
+    }
+}
+
+
+/* =================================
+   다크모드 정렬 메뉴
+================================= */
+
+html.dark .DiaryList .menu-bar select {
+    background: var(--soft);
+    color: var(--ink);
+    border-color: var(--line);
+}
+
+
+/* =================================
+   다크모드 검색창
+================================= */
+
+html.dark .DiaryList .search-bar {
+    background: var(--soft);
+    border-color: var(--line);
+}
+
+html.dark .DiaryList .search-bar input {
+    background: transparent;
+    color: var(--ink);
+}
+
+html.dark .DiaryList .search-bar input::placeholder {
+    color: var(--placeholder);
+}
+
+
+/* =================================
+   다크모드 기록 목록 별점
+================================= */
+
 html.dark .DiaryItem .rating {
     color: var(--lemon);
 }
 
-html.dark .rating-stars button:not(.filled),
 html.dark .DiaryItem .unfilled {
-    color: #858578;
+    color: var(--leader);
 }
 
-/* 빈 화면 영수증 그래픽 */
-html.dark .empty-paper {
-    background-color: #35362d;
-    color: var(--ink);
+
+/* =================================
+   모바일 반응형
+================================= */
+
+@media (max-width: 480px) {
+
+    .receipt .Button {
+        font-size: 13px;
+    }
+
+    .receipt .Button.MONTH {
+        font-size: 26px;
+    }
+
+    .receipt .Button.EDIT {
+        font-size: 11px;
+    }
+
+    .receipt .Button.DELETE {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 340px) {
+
+    .receipt .Button.POSITIVE {
+        padding-inline: 7px;
+    }
 }

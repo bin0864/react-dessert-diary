@@ -1,9 +1,208 @@
-.receipt{position:relative;max-width:600px;margin:0 auto;background:var(--ivory);padding:42px 40px 34px}
-.receipt::after{content:'';position:absolute;left:0;right:0;bottom:-8px;height:8px;background:linear-gradient(135deg,var(--ivory) 50%,transparent 50%) 0 0/16px 16px,linear-gradient(225deg,var(--ivory) 50%,transparent 50%) 0 0/16px 16px}
-.brand{text-align:center;padding:12px 0 37px}.brand-kicker,.eyebrow{font:10px var(--mono);letter-spacing:1.5px;color:var(--muted)}.brand h1{font:800 clamp(44px,11vw,65px)/.99 'Manrope',Arial,sans-serif;letter-spacing:-4px;margin:17px 0 18px}.brand p{margin:0;font-size:13px;color:var(--muted)}
-.form-receipt .Header,.detail-receipt .Header{border-bottom:1px solid var(--ink);padding-bottom:14px;margin-bottom:0;grid-template-columns:76px minmax(0,1fr) 76px}.form-receipt .header_center,.detail-receipt .header_center{font-size:16px}
-.page-intro{padding-top:34px}.page-intro h1{font:800 38px/1.15 'Manrope',Arial,sans-serif;letter-spacing:-2px;margin:9px 0 12px}.page-intro p{font-size:13px;color:var(--muted);margin:0;line-height:1.7}
-.placeholder{min-height:240px}.placeholder p{font-size:14px;line-height:1.8;color:var(--muted)}
-.receipt-enter{animation:print-in .55s ease-out both}@keyframes print-in{from{clip-path:inset(0 0 100% 0);opacity:.7;transform:translateY(-8px)}to{clip-path:inset(0 0 -10px 0);opacity:1;transform:translateY(0)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media(max-width:480px){.receipt{padding:28px 20px 26px}.brand{padding:8px 0 27px}.brand h1{letter-spacing:-2.8px}.page-intro{padding-top:27px}.page-intro h1{font-size:32px}}
+/* 영수증 */
+.receipt {
+    position: relative;
+
+    width: 100%;
+    max-width: 720px;
+
+    margin: 0 auto;
+    padding: 24px 56px 42px;
+
+    background: var(--ivory);
+
+    transition:
+        background-color 0.25s,
+        color 0.25s;
+}
+
+/* 영수증 하단 절취선 */
+.receipt::after {
+    content: '';
+
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -8px;
+
+    height: 8px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--ivory) 50%,
+            transparent 50%
+        ) 0 0 / 12px 16px,
+
+        linear-gradient(
+            225deg,
+            var(--ivory) 50%,
+            transparent 50%
+        ) 0 0 / 12px 16px;
+
+    pointer-events: none;
+}
+
+/* 다크모드 버튼 영역 */
+.receipt-topbar {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-bottom: 18px;
+}
+
+/* 브랜드 */
+.brand {
+    text-align: center;
+    padding: 12px 0 48px;
+}
+
+.brand-kicker,
+.eyebrow {
+    font: 400 11px var(--mono);
+    letter-spacing: 1.25px;
+    color: var(--muted);
+}
+
+.brand h1 {
+    font: 800 clamp(43px, 10vw, 68px) / 0.99 var(--display);
+    letter-spacing: -0.065em;
+
+    margin: 20px 0 18px;
+}
+
+.brand p {
+    margin: 0;
+
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* 작성 및 상세 페이지 헤더 */
+.form-receipt .Header,
+.detail-receipt .Header {
+    border-bottom: 1px solid var(--line);
+
+    padding-bottom: 14px;
+    margin-bottom: 0;
+
+    grid-template-columns: 76px minmax(0, 1fr) 76px;
+}
+
+.form-receipt .header_center,
+.detail-receipt .header_center {
+    font-size: 17px;
+}
+
+/* 페이지 소개 */
+.page-intro {
+    padding-top: 36px;
+}
+
+.page-intro h1 {
+    font: 800 38px / 1.15 var(--display);
+    letter-spacing: -2px;
+
+    margin: 9px 0 12px;
+}
+
+.page-intro p {
+    font-size: 14px;
+    color: var(--muted);
+
+    margin: 0;
+    line-height: 1.7;
+}
+
+/* 오류 페이지 */
+.placeholder {
+    min-height: 240px;
+}
+
+.placeholder p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--muted);
+}
+
+/* 로딩 및 저장 오류 */
+.loading-message,
+.storage-error {
+    max-width: 720px;
+    margin: 0 auto 16px;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.loading-message {
+    text-align: center;
+    padding: 80px 12px;
+    color: var(--muted);
+}
+
+.storage-error {
+    color: var(--error);
+}
+
+/* 등장 모션 */
+.receipt-enter {
+    animation: print-in 0.4s ease-out both;
+}
+
+@keyframes print-in {
+    from {
+        opacity: 0.4;
+        transform: translateY(-6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 태블릿 */
+@media (max-width: 720px) {
+    .receipt {
+        padding-inline: clamp(20px, 7vw, 56px);
+    }
+}
+
+/* 모바일 */
+@media (max-width: 480px) {
+
+    .receipt {
+        padding: 18px 20px 30px;
+    }
+
+    .receipt-topbar {
+        margin-bottom: 12px;
+    }
+
+    .brand {
+        padding: 10px 0 35px;
+    }
+
+    .brand-kicker {
+        font-size: 10px;
+    }
+
+    .page-intro {
+        padding-top: 27px;
+    }
+
+    .page-intro h1 {
+        font-size: 32px;
+    }
+
+    .form-receipt .Header,
+    .detail-receipt .Header {
+        grid-template-columns: 62px minmax(0, 1fr) 62px;
+    }
+
+    .form-receipt .header_center,
+    .detail-receipt .header_center {
+        font-size: 15px;
+    }
+}

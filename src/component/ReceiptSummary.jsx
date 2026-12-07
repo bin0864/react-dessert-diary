@@ -1,18 +1,88 @@
-import { getMood } from '../util/constants'
+import ReceiptFooter, { Happiness } from './ReceiptFooter'
+
 import './ReceiptSummary.css'
-export default function ReceiptSummary({ data, pivotDate }) {
+
+export default function ReceiptSummary({
+  data,
+  pivotDate
+}) {
+
+  // 전체 기록 수
   const count = data.length
-  const price = data.reduce((sum, item) => sum + item.price, 0)
-  const happiness = count ? data.reduce((sum, item) => sum + item.rating, 0) / count * 20 : null
+
+  // 총금액
+  const price = data.reduce(
+    (sum, item) => sum + item.price,
+    0
+  )
+
+  // 평균 만족도
+  const happiness = count
+    ? data.reduce(
+        (sum, item) => sum + item.rating,
+        0
+      ) / count * 20
+    : null
+
+  // 영수증 날짜
+  const month = `${pivotDate.getFullYear()} ${String(
+    pivotDate.getMonth() + 1
+  ).padStart(2, '0')}`
+
   return (
     <footer className="ReceiptSummary">
-      <div className="summary-line"><span>TOTAL ITEMS</span><strong>{String(count).padStart(2, '0')}</strong></div>
-      <div className="summary-line"><span>TOTAL PRICE</span><strong>₩{price.toLocaleString('ko-KR')}</strong></div>
-      <div className="happiness">
-        <div><span>TOTAL HAPPINESS</span><strong className="happiness-number">{happiness === null ? '—' : happiness.toFixed(1) + '%'}</strong><p>이번 달의 디저트 만족도</p></div>
-        {happiness !== null && <div className="mood-sticker"><small>BREAD NEW DAY</small><b>{getMood(happiness)}</b></div>}
+
+      {/* 월별 결산 */}
+      <div className="summary-rows">
+
+        <div className="summary-row">
+
+          <span className="summary-label">
+            TOTAL ITEMS
+          </span>
+
+          <span
+            className="leader"
+            aria-hidden="true"
+          />
+
+          <strong className="summary-value">
+            {String(count).padStart(2, '0')}
+          </strong>
+
+        </div>
+
+        <div className="summary-row">
+
+          <span className="summary-label">
+            TOTAL PRICE
+          </span>
+
+          <span
+            className="leader"
+            aria-hidden="true"
+          />
+
+          <strong className="summary-value price-value">
+            ₩{price.toLocaleString('ko-KR')}
+          </strong>
+
+        </div>
+
       </div>
-      <div className="receipt-footer"><div className="barcode" aria-hidden="true"/><span>{pivotDate.getFullYear()} {String(pivotDate.getMonth()+1).padStart(2,'0')} · SWEET MEMORIES</span><p>HAVE A BREAD NEW DAY!</p></div>
+
+      {/* 만족도 */}
+      <Happiness
+        value={happiness}
+        description="이번 달의 디저트 만족도"
+      />
+
+      {/* 영수증 하단 */}
+      <ReceiptFooter
+        happiness={happiness}
+        caption={`${month} · SWEET MEMORIES`}
+      />
+
     </footer>
   )
 }

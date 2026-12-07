@@ -7,6 +7,7 @@ import {
 import Header from '../component/Header'
 import Button from '../component/Button'
 import Viewer from '../component/Viewer'
+import Receipt from '../component/Receipt'
 
 import useDiary from '../hooks/useDiary'
 import useTitle from '../hooks/useTitle'
@@ -27,7 +28,7 @@ export default function Diary() {
   }
 
   return (
-    <main className="receipt detail-receipt">
+    <Receipt className="detail-receipt">
 
       <Header
         title="디저트 기록"
@@ -59,6 +60,6 @@ export default function Diary() {
 
       <Viewer item={item} />
 
-    </main>
+    </Receipt>
   )
 }

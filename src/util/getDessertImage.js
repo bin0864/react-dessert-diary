@@ -1,43 +1,38 @@
-
+// assets 폴더의 이미지 불러오기
 const localImages = import.meta.glob(
-  '../assets/dessert-*.png',
-  {
-    eager: true,
-    query: '?url',
-    import: 'default'
-  }
+    [
+        '../assets/*.png',
+        '../assets/desserts/*.png'
+    ],
+    {
+        eager: true,
+        query: '?url',
+        import: 'default'
+    }
 )
 
+// 디저트 종류별 이미지 파일명
 const imageNames = {
-  1: 'dessert-cake.png',
-  2: 'dessert-cookie.png',
-  3: 'dessert-bakery.png',
-  4: 'dessert-baked.png',
-  5: 'dessert-icecream.png',
-  6: 'dessert-other.png'
+    1: 'cake.png',
+    2: 'cookie.png',
+    3: 'bread.png',
+    4: 'tart.png',
+    5: 'icecream.png',
+    6: 'pudding.png'
 }
 
-// 이미지 준비 전 임시 사진
-const fallbackImages = {
-  1: 'photo-1464305795204-6f5bbfc7fb81',
-  2: 'photo-1499636136210-6f4ee915583e',
-  3: 'photo-1555507036-ab1f4038808a',
-  4: 'photo-1509365465985-25d11c17e812',
-  5: 'photo-1563805042-7684c019e1cb',
-  6: 'photo-1488477181946-6428a0291777'
-}
+// 디저트 ID에 해당하는 이미지 반환
+export const getDessertImage = (dessertId) => {
 
-export const getDessertImage = (id) => {
-  const fileName = imageNames[id] || imageNames[1]
+    const fileName = imageNames[Number(dessertId)]
 
-  const localImage =
-    localImages[`../assets/${fileName}`]
+    if (!fileName) {
+        return null
+    }
 
-  if (localImage) {
-    return localImage
-  }
-
-  const photo = fallbackImages[id] || fallbackImages[1]
-
-  return `https://images.unsplash.com/${photo}?auto=format&fit=crop&w=400&h=400&q=85`
+    return (
+        localImages[`../assets/${fileName}`] ||
+        localImages[`../assets/desserts/${fileName}`] ||
+        null
+    )
 }

@@ -1,4 +1,5 @@
 import { useContext } from 'react'
+
 import {
   useNavigate,
   useParams,
@@ -10,6 +11,7 @@ import { DiaryDispatchContext } from '../App'
 import Header from '../component/Header'
 import Button from '../component/Button'
 import Editor from '../component/Editor'
+import Receipt from '../component/Receipt'
 
 import useDiary from '../hooks/useDiary'
 import useTitle from '../hooks/useTitle'
@@ -21,8 +23,9 @@ export default function Edit() {
 
   const item = useDiary(id)
 
-  const { onUpdate, onDelete } =
-    useContext(DiaryDispatchContext)
+  const { onUpdate, onDelete } = useContext(
+    DiaryDispatchContext
+  )
 
   useTitle('기록 수정 | Bread New Day!')
 
@@ -30,6 +33,7 @@ export default function Edit() {
     return <Navigate to="/" replace />
   }
 
+  // 기록 수정
   const onSubmit = (input) => {
 
     if (!window.confirm('기록을 수정할까요?')) {
@@ -46,6 +50,7 @@ export default function Edit() {
     })
   }
 
+  // 기록 삭제
   const remove = () => {
 
     if (!window.confirm('이 디저트 기록을 삭제할까요?')) {
@@ -63,7 +68,7 @@ export default function Edit() {
   }
 
   return (
-    <main className="receipt form-receipt">
+    <Receipt className="form-receipt">
 
       <Header
         title="기록 수정"
@@ -94,7 +99,9 @@ export default function Edit() {
 
         <h1>Edit Day</h1>
 
-        <p>기억하고 싶은 순간을 다시 정리해 보세요</p>
+        <p>
+          기억하고 싶은 순간을 다시 정리해 보세요
+        </p>
 
       </div>
 
@@ -104,6 +111,6 @@ export default function Edit() {
         onSubmit={onSubmit}
       />
 
-    </main>
+    </Receipt>
   )
 }

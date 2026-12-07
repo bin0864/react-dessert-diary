@@ -1,11 +1,9 @@
 import { useEffect } from 'react'
 
-const useTitle = (title) => {
+export default function useTitle(title) {
 
   useEffect(() => {
     document.title = title
   }, [title])
 
 }
-
-export default useTitle

@@ -1,23 +1,698 @@
-.Editor{margin-top:34px}
-.editor-section{margin:0 0 34px;padding:0 0 30px;border-bottom:1px solid var(--line)}
-.editor-section h3{display:flex;align-items:baseline;gap:12px;font-size:15px;font-weight:700;margin:0 0 18px;letter-spacing:-.3px}
-.editor-section h3 span{font:11px var(--mono);color:var(--muted)}
-.Editor input,.Editor textarea{display:block;width:100%;min-width:0;background:var(--ivory);color:var(--ink);border:1px solid #cbc7ba;border-radius:3px;padding:13px 14px;font:inherit;font-size:14px;outline-offset:3px}
-.Editor input{min-height:48px}.Editor textarea{resize:vertical;line-height:1.8;min-height:132px}
-.Editor input:focus,.Editor textarea:focus{outline:1px solid var(--ink);border-color:var(--ink)}
-.Editor input::placeholder,.Editor textarea::placeholder{color:#898579}
-.field{display:block;font-size:13px;font-weight:600;min-width:0}.field input{margin-top:9px;font-weight:400}.field small{font-size:11px;color:var(--muted);font-weight:400}
-.field-pair{display:grid;grid-template-columns:1.5fr 1fr;gap:14px;margin-top:19px}
-.dessert-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.DessertItem{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:13px 9px 14px;background:#f7f4eb;border:1px solid transparent;border-radius:3px;font-size:12px;font-weight:500;cursor:pointer;transition:background .2s,border-color .2s}
-.DessertItem:hover{background:var(--butter)}.DessertItem.selected{background:var(--lemon);border-color:var(--ink);font-weight:700}
-.dessert-photo{width:100%;aspect-ratio:4/3;overflow:hidden;display:grid;place-items:center}
-.dessert-photo img{width:100%;height:100%;object-fit:contain;transition:transform .2s}
-.DessertItem:hover img{transform:scale(1.05)}.selected-mark{position:absolute;top:7px;right:8px;font-size:12px}
-.Rating{text-align:center;padding:14px 0 4px}.rating-stars{display:flex;justify-content:center;gap:8px;align-items:center}.rating-stars button,.rating-stars>span{font-size:30px;line-height:1.2;color:#a5a093}.rating-stars button{background:none;border:0;min-width:44px;min-height:44px;padding:3px;cursor:pointer}.rating-stars .filled{color:var(--ink)}.Rating p{font-size:13px;margin:12px 0 0;color:var(--muted)}
-.char-count{text-align:right;font:11px var(--mono);color:var(--muted);margin-top:8px}
-.editor-total{display:flex;justify-content:space-between;align-items:center;border-top:1px dashed var(--ink);padding:21px 0;margin-top:-5px}.editor-total span{font:12px var(--mono)}.editor-total strong{font:500 30px var(--mono);letter-spacing:-1.5px}
-.editor-actions{display:flex;gap:12px;margin-top:10px}.editor-actions button{min-height:48px;flex:1}.editor-actions .POSITIVE{flex:1.8}
-.form-error{font-size:13px;line-height:1.6;color:#8e3525;margin:10px 0}
-@media(max-width:420px){.editor-section{margin-bottom:27px;padding-bottom:25px}.dessert-grid{gap:8px}.DessertItem{padding:10px 7px;gap:7px}.field-pair{gap:10px}.rating-stars{gap:3px}.rating-stars button{min-width:38px}.Editor{margin-top:28px}}
-@media(max-width:340px){.dessert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.field-pair{grid-template-columns:1fr}}
+/* =================================
+   등록 및 수정 페이지 타이틀
+================================= */
+
+.form-receipt .page-intro {
+    text-align: center;
+    padding: 48px 0 40px;
+}
+
+.form-receipt .page-intro .eyebrow {
+    font: 400 11px var(--mono);
+    letter-spacing: 1.5px;
+}
+
+.form-receipt .page-intro h1 {
+    font: 800 clamp(42px, 8vw, 64px) / 1.1 var(--display);
+
+    letter-spacing: -0.06em;
+    margin: 15px 0;
+}
+
+.form-receipt .page-intro p {
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--muted);
+}
+
+/* =================================
+   Editor 공통
+================================= */
+
+.Editor {
+    width: 100%;
+    min-width: 0;
+    margin-top: 20px;
+}
+
+/* =================================
+   섹션 공통
+================================= */
+
+.Editor .editor-section {
+    margin: 0 0 34px;
+    padding: 0 0 34px;
+
+    border-bottom: 1px dashed var(--leader);
+}
+
+.Editor .editor-section h3 {
+    display: flex;
+    align-items: baseline;
+
+    gap: 12px;
+
+    margin: 0 0 26px;
+
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.3px;
+}
+
+.Editor .editor-section h3 > span {
+    font: 400 11px var(--mono);
+    color: var(--muted);
+}
+
+/* =================================
+   입력창 공통
+================================= */
+
+.Editor input,
+.Editor textarea {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 13px 0;
+
+    background: transparent;
+    color: var(--ink);
+
+    border: none;
+    border-bottom: 1px solid var(--line);
+    border-radius: 0;
+
+    outline: none;
+
+    font: inherit;
+    font-size: 15px;
+    font-weight: 400;
+
+    box-sizing: border-box;
+
+    transition: border-color 0.2s ease;
+}
+
+/* 입력창 높이 */
+.Editor input {
+    min-height: 44px;
+}
+
+.Editor input::placeholder,
+.Editor textarea::placeholder {
+    color: var(--placeholder);
+    font-size: 13px;
+}
+
+/* 입력창 선택 */
+.Editor input:focus,
+.Editor textarea:focus {
+    border-bottom-color: var(--ink);
+}
+
+.Editor input:focus-visible,
+.Editor textarea:focus-visible {
+    outline: 1px solid var(--leader);
+    outline-offset: 3px;
+}
+
+/* 다크모드에서도 종이 배경 유지 */
+html.dark .receipt .Editor input,
+html.dark .receipt .Editor textarea {
+    background: transparent;
+    color: var(--ink);
+}
+
+/* 날짜 */
+.Editor input[type="date"] {
+    font-family: var(--mono);
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* =================================
+   디저트 선택 영역
+================================= */
+
+.Editor .dessert-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 14px 12px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+/* 디저트 선택 영역 */
+.receipt .Editor .dessert-grid .DessertItem {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+
+    height: auto;
+    min-height: 184px;
+
+    padding: 22px 8px 18px;
+    gap: 6px;
+
+    background: transparent;
+    color: var(--ink);
+
+    border: 1px solid transparent;
+    border-radius: 6px;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+    overflow: hidden;
+
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+/* 이미지 영역 */
+.receipt .Editor .DessertItem .DessertImage {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: min(110px, 100%);
+    height: 110px;
+
+    flex-shrink: 0;
+
+    background: transparent;
+    margin: 0 auto 8px;
+}
+
+/* 이미지 잘림 및 확대 방지 */
+.receipt .Editor .DessertItem .DessertImage > img {
+    position: static;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+    object-position: center;
+
+    background: transparent;
+
+    border: none;
+    border-radius: 0;
+
+    transform: none;
+
+    transition: transform 0.25s ease;
+}
+
+/* 한글 이름 */
+.Editor .DessertItem .dessert-label {
+    display: block;
+
+    font-size: 14px;
+    font-weight: 550;
+
+    line-height: 1.5;
+    color: inherit;
+    text-align: center;
+}
+
+/* 영문 이름 */
+.Editor .DessertItem .dessert-en {
+    display: block;
+
+    font: 400 10px var(--mono);
+    letter-spacing: 0.4px;
+
+    color: var(--muted);
+    text-align: center;
+}
+
+/* =================================
+   디저트 선택 상태
+================================= */
+
+/* 선택 시 은은한 노란색 */
+.receipt .Editor .dessert-grid .DessertItem.selected,
+.receipt .Editor .dessert-grid .DessertItem.selected:hover {
+    background: #f5e890;
+
+    border-color: transparent;
+
+    color: #24241f;
+}
+
+/* 선택한 이름 */
+.Editor .DessertItem.selected .dessert-label {
+    font-weight: 700;
+}
+
+.Editor .DessertItem.selected .dessert-en {
+    color: #68685f;
+}
+
+/* 체크 표시 */
+.Editor .DessertItem .selected-mark {
+    position: absolute;
+
+    top: 10px;
+    right: 12px;
+
+    z-index: 1;
+
+    font-size: 14px;
+    font-weight: 600;
+    color: #24241f;
+
+    pointer-events: none;
+}
+
+/* 키보드 접근 */
+.Editor .DessertItem:focus-visible {
+    outline: 1px solid var(--ink);
+    outline-offset: 3px;
+}
+
+/* 마우스 오버 */
+@media (hover: hover) {
+
+    .receipt .Editor .dessert-grid
+    .DessertItem:not(.selected):hover {
+        background: var(--soft);
+        border-color: transparent;
+    }
+
+    .receipt .Editor .DessertItem:hover
+    .DessertImage > img {
+        transform: scale(1.04);
+    }
+}
+
+/* =================================
+   디저트 상세 정보
+================================= */
+
+.Editor .field {
+    display: block;
+
+    min-width: 0;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    color: var(--muted);
+}
+
+/* 입력 내용 */
+.Editor .field input {
+    margin-top: 8px;
+
+    font-size: 15px;
+    color: var(--ink);
+}
+
+/* 선택 사항 */
+.Editor .field small {
+    font-size: 10px;
+    font-weight: 400;
+    color: var(--muted);
+}
+
+/* 매장명과 가격 */
+.Editor .field-pair {
+    display: grid;
+
+    grid-template-columns: 1.4fr 1fr;
+
+    gap: 24px;
+    margin-top: 28px;
+}
+
+/* 가격 입력 */
+.Editor input[name="price"] {
+    font-family: var(--mono);
+    text-align: right;
+}
+
+/* 가격 입력창 화살표 제거 */
+.Editor input[type="number"]::-webkit-inner-spin-button,
+.Editor input[type="number"]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.Editor input[type="number"] {
+    appearance: textfield;
+}
+
+/* =================================
+   별점
+================================= */
+
+.Editor .Rating {
+    padding: 20px 0 12px;
+    text-align: center;
+}
+
+.Editor .rating-stars {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 14px;
+}
+
+.Editor .rating-stars button,
+.Editor .rating-stars > span {
+    font-size: 34px;
+    line-height: 1.2;
+
+    color: var(--leader);
+}
+
+.Editor .rating-stars button {
+    display: grid;
+    place-items: center;
+
+    min-width: 44px;
+    min-height: 44px;
+
+    padding: 0;
+
+    background: transparent;
+    border: none;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        color 0.2s ease;
+}
+
+/* 선택된 별점 */
+.Editor .rating-stars .filled {
+    color: var(--ink);
+}
+
+html.dark .Editor .rating-stars .filled {
+    color: var(--lemon);
+}
+
+@media (hover: hover) {
+
+    .Editor .rating-stars button:hover {
+        transform: scale(1.1);
+    }
+}
+
+/* 별점 설명 */
+.Editor .Rating p {
+    margin: 18px 0 0;
+
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* =================================
+   감상평
+================================= */
+
+.Editor textarea,
+.receipt .Editor textarea,
+html.dark .receipt .Editor textarea {
+    min-height: 160px;
+
+    padding: 0;
+
+    font-size: 14px;
+    line-height: 32px;
+
+    border: none;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0,
+        transparent 31px,
+        var(--line) 31px,
+        var(--line) 32px
+    );
+
+    resize: vertical;
+}
+
+/* 글자 수 */
+.Editor .char-count {
+    margin-top: 12px;
+
+    font: 400 11px var(--mono);
+    color: var(--muted);
+
+    text-align: right;
+}
+
+/* =================================
+   만족도 결과
+================================= */
+
+.Editor .editor-total {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 18px;
+
+    padding: 20px 0 46px;
+
+    text-align: center;
+}
+
+.Editor .editor-total span {
+    font: 400 12px var(--mono);
+
+    color: var(--muted);
+    letter-spacing: 1.8px;
+}
+
+.Editor .editor-total strong {
+    font: 650 clamp(48px, 9vw, 64px) / 1 var(--display);
+
+    color: var(--ink);
+
+    letter-spacing: -0.055em;
+}
+
+/* 만족도 하단 문구 */
+.Editor .editor-total::after {
+    content: '오늘의 달콤한 순간';
+
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* =================================
+   오류 메시지
+================================= */
+
+.Editor .form-error {
+    margin: 0 0 20px;
+
+    color: var(--error);
+
+    font-size: 13px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+/* =================================
+   하단 버튼
+================================= */
+
+.Editor .editor-actions {
+    display: flex;
+
+    gap: 12px;
+
+    margin-top: 0;
+    padding-top: 24px;
+
+    border-top: 1px dashed var(--leader);
+}
+
+.Editor .editor-actions button {
+    flex: 1;
+    min-height: 48px;
+
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* 취소 버튼 */
+.Editor .editor-actions .DEFAULT {
+    background: transparent;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+}
+
+/* 완료 버튼 */
+.Editor .editor-actions .POSITIVE {
+    flex: 1.8;
+
+    background: var(--lemon);
+    color: var(--accent-ink);
+
+    border: 1px solid var(--lemon);
+}
+
+/* 영수증 마무리 문구 */
+.Editor::after {
+    content: 'HAVE A BREAD NEW DAY!';
+
+    display: block;
+
+    margin-top: 38px;
+
+    font: 400 10px var(--mono);
+    letter-spacing: 1.2px;
+    text-align: center;
+
+    color: var(--muted);
+}
+
+/* =================================
+   모바일 반응형
+================================= */
+
+@media (max-width: 480px) {
+
+    .form-receipt .page-intro {
+        padding: 36px 0 32px;
+    }
+
+    .form-receipt .page-intro h1 {
+        font-size: 46px;
+    }
+
+    .form-receipt .page-intro p {
+        font-size: 12px;
+        word-break: keep-all;
+    }
+
+    .Editor {
+        margin-top: 16px;
+    }
+
+    .Editor .editor-section {
+        margin-bottom: 28px;
+        padding-bottom: 28px;
+    }
+
+    .Editor .editor-section h3 {
+        font-size: 15px;
+        margin-bottom: 20px;
+    }
+
+    .Editor .dessert-grid {
+        gap: 8px;
+    }
+
+    .receipt .Editor .dessert-grid .DessertItem {
+        min-height: 145px;
+
+        padding: 18px 5px 12px;
+        gap: 4px;
+    }
+
+    .receipt .Editor .DessertItem .DessertImage {
+        width: min(85px, 100%);
+        height: 85px;
+
+        margin-bottom: 4px;
+    }
+
+    .Editor .DessertItem .dessert-label {
+        font-size: 12px;
+    }
+
+    .Editor .DessertItem .dessert-en {
+        font-size: 9px;
+    }
+
+    .Editor .DessertItem .selected-mark {
+        top: 7px;
+        right: 8px;
+
+        font-size: 12px;
+    }
+
+    .Editor .field-pair {
+        gap: 16px;
+        margin-top: 24px;
+    }
+
+    .Editor .field input {
+        font-size: 14px;
+    }
+
+    .Editor .rating-stars {
+        gap: 6px;
+    }
+
+    .Editor .rating-stars button {
+        min-width: 36px;
+        font-size: 30px;
+    }
+
+    .Editor .editor-total {
+        padding: 14px 0 34px;
+    }
+
+    .Editor .editor-total span {
+        font-size: 11px;
+    }
+
+    .Editor .editor-total strong {
+        font-size: 48px;
+    }
+
+    .Editor .editor-actions {
+        gap: 8px;
+    }
+}
+
+/* 작은 모바일 */
+@media (max-width: 340px) {
+
+    .Editor .dessert-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .Editor .field-pair {
+        grid-template-columns: 1fr;
+    }
+
+    .Editor .rating-stars {
+        gap: 3px;
+    }
+}

@@ -1,11 +1,16 @@
 import { useContext } from 'react'
-import { useNavigate, useLocation } from 'react-router-dom'
+
+import {
+  useNavigate,
+  useLocation
+} from 'react-router-dom'
 
 import { DiaryDispatchContext } from '../App'
 
 import Header from '../component/Header'
 import Button from '../component/Button'
 import Editor from '../component/Editor'
+import Receipt from '../component/Receipt'
 
 import useTitle from '../hooks/useTitle'
 
@@ -16,7 +21,9 @@ export default function New() {
   const nav = useNavigate()
   const location = useLocation()
 
-  const { onCreate } = useContext(DiaryDispatchContext)
+  const { onCreate } = useContext(
+    DiaryDispatchContext
+  )
 
   const onSubmit = (input) => {
 
@@ -31,7 +38,7 @@ export default function New() {
   }
 
   return (
-    <main className="receipt form-receipt">
+    <Receipt className="form-receipt">
 
       <Header
         title="새로운 기록"
@@ -51,13 +58,21 @@ export default function New() {
       />
 
       <div className="page-intro">
-        <span className="eyebrow">ORDER SHEET</span>
+
+        <span className="eyebrow">
+          ORDER SHEET
+        </span>
+
         <h1>New Day</h1>
-        <p>오늘의 디저트를 기록해 보세요</p>
+
+        <p>
+          오늘의 디저트를 기록해 보세요
+        </p>
+
       </div>
 
       <Editor onSubmit={onSubmit} />
 
-    </main>
+    </Receipt>
   )
 }
