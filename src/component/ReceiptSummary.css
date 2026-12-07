@@ -1,14 +1,22 @@
+/* =================================
+   월별 결산 영역
+================================= */
+
 .ReceiptSummary {
     padding-top: 36px;
 }
 
-/* 월별 결산 */
 .summary-rows {
     display: grid;
+
     gap: 15px;
 }
 
-/* 영수증 정보 한 줄 */
+
+/* =================================
+   결산 정보
+================================= */
+
 .summary-row,
 .detail-info .receipt-data-row {
     display: flex;
@@ -17,15 +25,17 @@
     gap: 4px;
 
     font: 400 13px var(--mono);
+
     color: var(--ink);
 }
 
+/* 결산 항목과 숫자 */
 .summary-label,
 .summary-value {
     white-space: nowrap;
 }
 
-/* 도트 리더 */
+/* 영수증 도트 리더 */
 .summary-row .leader,
 .detail-info .leader {
     flex: 1 1 0;
@@ -39,25 +49,31 @@
 /* 결산 숫자 */
 .summary-value {
     font-weight: 500;
+
     font-variant-numeric: tabular-nums;
 }
 
-/* 총금액 강조 */
+/* 총금액 */
 .summary-value.price-value {
     font-size: 20px;
-    letter-spacing: -0.5px;
     font-weight: 600;
+
+    letter-spacing: -0.5px;
 }
 
-/* 만족도 */
+
+/* =================================
+   만족도 영역
+================================= */
+
 .happiness {
     display: flex;
     flex-direction: column;
     align-items: center;
 
-    text-align: center;
-
     padding: 58px 0 48px;
+
+    text-align: center;
 }
 
 /* 만족도 제목 */
@@ -65,15 +81,18 @@
     margin: 0 0 15px;
 
     font: 400 12px var(--mono);
+
     letter-spacing: 2px;
 }
 
 /* 만족도 수치 */
 .happiness-number {
     display: block;
+
     margin: 0;
 
     font: 650 clamp(48px, 9vw, 68px) / 1.06 var(--display);
+
     letter-spacing: -0.055em;
 
     font-variant-numeric: tabular-nums;
@@ -84,11 +103,16 @@
     margin: 12px 0 0;
 
     font-size: 14px;
-    color: var(--muted);
     line-height: 1.5;
+
+    color: var(--muted);
 }
 
-/* 영수증 하단 */
+
+/* =================================
+   영수증 하단
+================================= */
+
 .receipt-footer {
     color: var(--muted);
 }
@@ -100,10 +124,15 @@
     border-top: 1px dashed var(--leader);
 
     padding: 52px 0 20px;
+
     min-height: 132px;
 }
 
-/* 바코드 */
+
+/* =================================
+   바코드
+================================= */
+
 .barcode {
     width: 85%;
     height: 54px;
@@ -130,11 +159,19 @@
     );
 }
 
-/* 만족도 스티커 */
+
+/* =================================
+   만족도 스티커
+================================= */
+
 .mood-sticker {
     position: absolute;
+
+    /* 기존보다 22px 위로 이동 */
+    top: -19px;
     right: 0;
-    top: 3px;
+
+    z-index: 2;
 
     width: 190px;
     height: 106px;
@@ -151,11 +188,13 @@
     background: var(--lemon);
     color: var(--accent-ink);
 
-    border: 0;
+    border: none;
     border-radius: 50%;
 
     outline: 1px solid var(--accent-ink);
     outline-offset: -6px;
+
+    box-sizing: border-box;
 
     text-align: center;
     white-space: nowrap;
@@ -165,52 +204,70 @@
     transition: transform 0.25s ease;
 }
 
+/* 스티커 상단 문구 */
 .mood-sticker small {
     font: 400 10px var(--mono);
+
     letter-spacing: 0.8px;
 }
 
+/* 스티커 메인 문구 */
 .mood-sticker b {
     font: 800 27px / 1 var(--display);
+
     letter-spacing: -1px;
 }
 
+/* 스티커 하단 문구 */
 .mood-sticker span {
     font: 400 9px var(--mono);
+
     letter-spacing: 0.7px;
 }
 
-/* 스티커 마우스 오버 */
+/* 스티커 hover */
 @media (hover: hover) {
+
     .mood-sticker:hover {
         transform: rotate(-4deg);
     }
 }
 
-/* 하단 문구 */
-.receipt-footer-text {
-    text-align: center;
 
+/* =================================
+   영수증 마지막 문구
+================================= */
+
+.receipt-footer-text {
     padding: 15px 0 4px;
 
     font: 400 11px / 1.6 var(--mono);
+
     letter-spacing: 0.4px;
+
+    text-align: center;
 }
 
 .receipt-footer-text p {
     margin: 5px 0 0;
 }
 
+/* THANK YOU */
 .receipt-footer-text .thank-you {
-    color: var(--ink);
+    margin-top: 21px;
 
     font-size: 13px;
+
     letter-spacing: 3px;
 
-    margin-top: 21px;
+    color: var(--ink);
 }
 
-/* 모바일 */
+
+/* =================================
+   모바일 반응형
+================================= */
+
 @media (max-width: 480px) {
 
     .ReceiptSummary {
@@ -224,6 +281,7 @@
     .summary-row,
     .detail-info .receipt-data-row {
         font-size: 11px;
+
         gap: 3px;
     }
 
@@ -231,12 +289,14 @@
         font-size: 17px;
     }
 
+    /* 만족도 */
     .happiness {
         padding: 45px 0 40px;
     }
 
     .happiness-title {
         font-size: 11px;
+
         letter-spacing: 1.4px;
     }
 
@@ -244,20 +304,27 @@
         font-size: 13px;
     }
 
+    /* 바코드 영역 */
     .receipt-bottom {
         min-height: 112px;
+
         padding-top: 40px;
     }
 
+    /* 바코드 */
     .barcode {
-        height: 44px;
         width: 90%;
+        height: 44px;
     }
 
+    /* 스티커 */
     .mood-sticker {
         width: 144px;
         height: 82px;
-        top: 0;
+
+        /* 모바일에서도 위쪽으로 이동 */
+        top: -18px;
+        right: 0;
     }
 
     .mood-sticker small {
@@ -272,16 +339,22 @@
         font-size: 7px;
     }
 
+    /* 하단 문구 */
     .receipt-footer-text {
         font-size: 10px;
     }
 }
 
-/* 작은 모바일 */
+
+/* =================================
+   작은 모바일 화면
+================================= */
+
 @media (max-width: 340px) {
 
     .summary-row {
         flex-wrap: nowrap;
+
         font-size: 10px;
     }
 
@@ -292,6 +365,8 @@
     .mood-sticker {
         width: 126px;
         height: 76px;
+
+        top: -18px;
     }
 
     .mood-sticker b {

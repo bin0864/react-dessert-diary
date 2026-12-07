@@ -4,26 +4,32 @@
 
 .form-receipt .page-intro {
     text-align: center;
+
     padding: 48px 0 40px;
 }
 
 .form-receipt .page-intro .eyebrow {
     font: 400 11px var(--mono);
+
     letter-spacing: 1.5px;
+    color: var(--muted);
 }
 
 .form-receipt .page-intro h1 {
     font: 800 clamp(42px, 8vw, 64px) / 1.1 var(--display);
 
     letter-spacing: -0.06em;
+
     margin: 15px 0;
 }
 
 .form-receipt .page-intro p {
     font-size: 13px;
     line-height: 1.7;
+
     color: var(--muted);
 }
+
 
 /* =================================
    Editor 공통
@@ -32,8 +38,10 @@
 .Editor {
     width: 100%;
     min-width: 0;
+
     margin-top: 20px;
 }
+
 
 /* =================================
    섹션 공통
@@ -56,13 +64,16 @@
 
     font-size: 16px;
     font-weight: 600;
+
     letter-spacing: -0.3px;
 }
 
 .Editor .editor-section h3 > span {
     font: 400 11px var(--mono);
+
     color: var(--muted);
 }
+
 
 /* =================================
    입력창 공통
@@ -84,29 +95,29 @@
     border-bottom: 1px solid var(--line);
     border-radius: 0;
 
-    outline: none;
-
     font: inherit;
     font-size: 15px;
     font-weight: 400;
 
+    outline: none;
     box-sizing: border-box;
 
     transition: border-color 0.2s ease;
 }
 
-/* 입력창 높이 */
 .Editor input {
     min-height: 44px;
 }
 
+/* 입력창 안내 문구 */
 .Editor input::placeholder,
 .Editor textarea::placeholder {
     color: var(--placeholder);
+
     font-size: 13px;
 }
 
-/* 입력창 선택 */
+/* 입력창 포커스 */
 .Editor input:focus,
 .Editor textarea:focus {
     border-bottom-color: var(--ink);
@@ -118,19 +129,21 @@
     outline-offset: 3px;
 }
 
-/* 다크모드에서도 종이 배경 유지 */
+/* 다크모드 입력창 */
 html.dark .receipt .Editor input,
 html.dark .receipt .Editor textarea {
     background: transparent;
     color: var(--ink);
 }
 
-/* 날짜 */
+/* 날짜 입력창 */
 .Editor input[type="date"] {
     font-family: var(--mono);
     font-size: 14px;
+
     cursor: pointer;
 }
+
 
 /* =================================
    디저트 선택 영역
@@ -139,16 +152,15 @@ html.dark .receipt .Editor textarea {
 .Editor .dessert-grid {
     display: grid;
 
-    grid-template-columns:
-        repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
 
-    gap: 14px 12px;
+    gap: 12px;
 
     width: 100%;
     min-width: 0;
 }
 
-/* 디저트 선택 영역 */
+/* 디저트 선택 카드 */
 .receipt .Editor .dessert-grid .DessertItem {
     position: relative;
 
@@ -160,11 +172,12 @@ html.dark .receipt .Editor textarea {
     width: 100%;
     min-width: 0;
 
-    height: auto;
-    min-height: 184px;
+    height: 152px;
+    min-height: 0;
 
-    padding: 22px 8px 18px;
-    gap: 6px;
+    padding: 16px 8px 12px;
+
+    gap: 5px;
 
     background: transparent;
     color: var(--ink);
@@ -172,121 +185,100 @@ html.dark .receipt .Editor textarea {
     border: 1px solid transparent;
     border-radius: 6px;
 
+    box-sizing: border-box;
     cursor: pointer;
 
-    box-sizing: border-box;
-    overflow: hidden;
-
     transition:
-        background-color 0.25s ease,
-        border-color 0.25s ease;
+        background-color 0.2s ease,
+        border-color 0.2s ease;
 }
 
-/* 이미지 영역 */
-.receipt .Editor .DessertItem .DessertImage {
-    position: relative;
+/*
+   이미지 크기는 DessertImage.css에서만 관리
+   Editor.css에서는 이미지 크기를 중복 지정하지 않음
+*/
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: min(110px, 100%);
-    height: 110px;
-
-    flex-shrink: 0;
-
-    background: transparent;
-    margin: 0 auto 8px;
+.Editor .DessertItem .DessertImage {
+    margin-bottom: 3px;
 }
 
-/* 이미지 잘림 및 확대 방지 */
-.receipt .Editor .DessertItem .DessertImage > img {
-    position: static;
-
-    display: block;
-
-    width: 100%;
-    height: 100%;
-
-    max-width: 100%;
-    max-height: 100%;
-
-    object-fit: contain;
-    object-position: center;
-
-    background: transparent;
-
-    border: none;
-    border-radius: 0;
-
+/* 이미지 확대 효과 제거 */
+.receipt .Editor .DessertItem:hover
+.DessertImage > img.dessert-photo {
     transform: none;
-
-    transition: transform 0.25s ease;
 }
 
-/* 한글 이름 */
+/* 디저트 한글 이름 */
 .Editor .DessertItem .dessert-label {
     display: block;
 
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 550;
 
     line-height: 1.5;
+
     color: inherit;
     text-align: center;
+
+    word-break: keep-all;
 }
 
-/* 영문 이름 */
+/* 디저트 영문 이름 */
 .Editor .DessertItem .dessert-en {
     display: block;
 
     font: 400 10px var(--mono);
+
+    line-height: 1.4;
     letter-spacing: 0.4px;
 
     color: var(--muted);
+
     text-align: center;
 }
+
 
 /* =================================
    디저트 선택 상태
 ================================= */
 
-/* 선택 시 은은한 노란색 */
 .receipt .Editor .dessert-grid .DessertItem.selected,
 .receipt .Editor .dessert-grid .DessertItem.selected:hover {
     background: #f5e890;
 
-    border-color: transparent;
-
     color: #24241f;
+
+    border-color: transparent;
 }
 
-/* 선택한 이름 */
+/* 선택된 디저트 이름 */
 .Editor .DessertItem.selected .dessert-label {
     font-weight: 700;
 }
 
+/* 선택된 영문 이름 */
 .Editor .DessertItem.selected .dessert-en {
     color: #68685f;
 }
 
-/* 체크 표시 */
+/* 선택 체크 표시 */
 .Editor .DessertItem .selected-mark {
     position: absolute;
 
-    top: 10px;
-    right: 12px;
+    top: 9px;
+    right: 11px;
 
     z-index: 1;
 
-    font-size: 14px;
+    font-size: 13px;
     font-weight: 600;
+
     color: #24241f;
 
     pointer-events: none;
 }
 
-/* 키보드 접근 */
+/* 키보드 선택 */
 .Editor .DessertItem:focus-visible {
     outline: 1px solid var(--ink);
     outline-offset: 3px;
@@ -298,14 +290,11 @@ html.dark .receipt .Editor textarea {
     .receipt .Editor .dessert-grid
     .DessertItem:not(.selected):hover {
         background: var(--soft);
+
         border-color: transparent;
     }
-
-    .receipt .Editor .DessertItem:hover
-    .DessertImage > img {
-        transform: scale(1.04);
-    }
 }
+
 
 /* =================================
    디저트 상세 정보
@@ -327,13 +316,15 @@ html.dark .receipt .Editor textarea {
     margin-top: 8px;
 
     font-size: 15px;
+
     color: var(--ink);
 }
 
-/* 선택 사항 */
+/* 선택 사항 표시 */
 .Editor .field small {
     font-size: 10px;
     font-weight: 400;
+
     color: var(--muted);
 }
 
@@ -344,12 +335,14 @@ html.dark .receipt .Editor textarea {
     grid-template-columns: 1.4fr 1fr;
 
     gap: 24px;
+
     margin-top: 28px;
 }
 
-/* 가격 입력 */
+/* 가격 입력창 */
 .Editor input[name="price"] {
     font-family: var(--mono);
+
     text-align: right;
 }
 
@@ -357,6 +350,7 @@ html.dark .receipt .Editor textarea {
 .Editor input[type="number"]::-webkit-inner-spin-button,
 .Editor input[type="number"]::-webkit-outer-spin-button {
     -webkit-appearance: none;
+
     margin: 0;
 }
 
@@ -364,24 +358,27 @@ html.dark .receipt .Editor textarea {
     appearance: textfield;
 }
 
+
 /* =================================
-   별점
+   오늘의 만족도
 ================================= */
 
 .Editor .Rating {
     padding: 20px 0 12px;
+
     text-align: center;
 }
 
+/* 별점 영역 */
 .Editor .rating-stars {
     display: flex;
-
     align-items: center;
     justify-content: center;
 
     gap: 14px;
 }
 
+/* 별점 크기 */
 .Editor .rating-stars button,
 .Editor .rating-stars > span {
     font-size: 34px;
@@ -390,6 +387,7 @@ html.dark .receipt .Editor textarea {
     color: var(--leader);
 }
 
+/* 별점 버튼 */
 .Editor .rating-stars button {
     display: grid;
     place-items: center;
@@ -400,6 +398,7 @@ html.dark .receipt .Editor textarea {
     padding: 0;
 
     background: transparent;
+
     border: none;
 
     cursor: pointer;
@@ -414,10 +413,12 @@ html.dark .receipt .Editor textarea {
     color: var(--ink);
 }
 
+/* 다크모드 별점 */
 html.dark .Editor .rating-stars .filled {
     color: var(--lemon);
 }
 
+/* 별점 hover */
 @media (hover: hover) {
 
     .Editor .rating-stars button:hover {
@@ -430,11 +431,13 @@ html.dark .Editor .rating-stars .filled {
     margin: 18px 0 0;
 
     font-size: 13px;
+
     color: var(--muted);
 }
 
+
 /* =================================
-   감상평
+   오늘의 감상평
 ================================= */
 
 .Editor textarea,
@@ -465,10 +468,12 @@ html.dark .receipt .Editor textarea {
     margin-top: 12px;
 
     font: 400 11px var(--mono);
+
     color: var(--muted);
 
     text-align: right;
 }
+
 
 /* =================================
    만족도 결과
@@ -487,13 +492,16 @@ html.dark .receipt .Editor textarea {
     text-align: center;
 }
 
+/* 만족도 제목 */
 .Editor .editor-total span {
     font: 400 12px var(--mono);
 
     color: var(--muted);
+
     letter-spacing: 1.8px;
 }
 
+/* 만족도 수치 */
 .Editor .editor-total strong {
     font: 650 clamp(48px, 9vw, 64px) / 1 var(--display);
 
@@ -507,8 +515,10 @@ html.dark .receipt .Editor textarea {
     content: '오늘의 달콤한 순간';
 
     font-size: 13px;
+
     color: var(--muted);
 }
+
 
 /* =================================
    오류 메시지
@@ -521,8 +531,10 @@ html.dark .receipt .Editor textarea {
 
     font-size: 13px;
     line-height: 1.7;
+
     text-align: center;
 }
+
 
 /* =================================
    하단 버튼
@@ -539,8 +551,10 @@ html.dark .receipt .Editor textarea {
     border-top: 1px dashed var(--leader);
 }
 
+/* 버튼 공통 */
 .Editor .editor-actions button {
     flex: 1;
+
     min-height: 48px;
 
     font-size: 14px;
@@ -550,8 +564,9 @@ html.dark .receipt .Editor textarea {
 /* 취소 버튼 */
 .Editor .editor-actions .DEFAULT {
     background: transparent;
-    border: 1px solid var(--ink);
     color: var(--ink);
+
+    border: 1px solid var(--ink);
 }
 
 /* 완료 버튼 */
@@ -564,7 +579,11 @@ html.dark .receipt .Editor textarea {
     border: 1px solid var(--lemon);
 }
 
-/* 영수증 마무리 문구 */
+
+/* =================================
+   영수증 하단 문구
+================================= */
+
 .Editor::after {
     content: 'HAVE A BREAD NEW DAY!';
 
@@ -573,11 +592,14 @@ html.dark .receipt .Editor textarea {
     margin-top: 38px;
 
     font: 400 10px var(--mono);
+
     letter-spacing: 1.2px;
+
     text-align: center;
 
     color: var(--muted);
 }
+
 
 /* =================================
    모바일 반응형
@@ -595,6 +617,7 @@ html.dark .receipt .Editor textarea {
 
     .form-receipt .page-intro p {
         font-size: 12px;
+
         word-break: keep-all;
     }
 
@@ -609,44 +632,46 @@ html.dark .receipt .Editor textarea {
 
     .Editor .editor-section h3 {
         font-size: 15px;
+
         margin-bottom: 20px;
     }
 
+    /* 디저트 선택 영역 */
     .Editor .dessert-grid {
         gap: 8px;
     }
 
+    /* 디저트 선택 카드 */
     .receipt .Editor .dessert-grid .DessertItem {
-        min-height: 145px;
+        height: 126px;
 
-        padding: 18px 5px 12px;
+        padding: 12px 4px 10px;
+
         gap: 4px;
     }
 
-    .receipt .Editor .DessertItem .DessertImage {
-        width: min(85px, 100%);
-        height: 85px;
-
-        margin-bottom: 4px;
-    }
-
+    /* 디저트 한글 이름 */
     .Editor .DessertItem .dessert-label {
         font-size: 12px;
     }
 
+    /* 디저트 영문 이름 */
     .Editor .DessertItem .dessert-en {
         font-size: 9px;
     }
 
+    /* 체크 표시 */
     .Editor .DessertItem .selected-mark {
-        top: 7px;
-        right: 8px;
+        top: 6px;
+        right: 7px;
 
-        font-size: 12px;
+        font-size: 11px;
     }
 
+    /* 매장명과 가격 */
     .Editor .field-pair {
         gap: 16px;
+
         margin-top: 24px;
     }
 
@@ -654,15 +679,18 @@ html.dark .receipt .Editor textarea {
         font-size: 14px;
     }
 
+    /* 별점 */
     .Editor .rating-stars {
         gap: 6px;
     }
 
     .Editor .rating-stars button {
         min-width: 36px;
+
         font-size: 30px;
     }
 
+    /* 만족도 */
     .Editor .editor-total {
         padding: 14px 0 34px;
     }
@@ -675,17 +703,21 @@ html.dark .receipt .Editor textarea {
         font-size: 48px;
     }
 
+    /* 하단 버튼 */
     .Editor .editor-actions {
         gap: 8px;
     }
 }
 
-/* 작은 모바일 */
+
+/* =================================
+   작은 모바일 화면
+================================= */
+
 @media (max-width: 340px) {
 
     .Editor .dessert-grid {
-        grid-template-columns:
-            repeat(2, minmax(0, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .Editor .field-pair {
@@ -694,5 +726,95 @@ html.dark .receipt .Editor textarea {
 
     .Editor .rating-stars {
         gap: 3px;
+    }
+}
+
+/* ==============================
+   디저트 카드 최종 크기 설정
+============================== */
+
+.receipt .Editor .dessert-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.receipt .Editor .dessert-grid .DessertItem {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+
+    height: 152px;
+    min-height: 0;
+
+    padding: 12px 6px;
+    gap: 6px;
+
+    box-sizing: border-box;
+
+    /* 카드 밖으로 이미지가 나오는 문제 방지 */
+    overflow: hidden;
+}
+
+/* 디저트 이름 */
+
+.receipt .Editor .DessertItem .dessert-label {
+    font-size: 13px;
+    line-height: 1.5;
+    flex-shrink: 0;
+}
+
+.receipt .Editor .DessertItem .dessert-en {
+    font-size: 10px;
+    line-height: 1.4;
+    flex-shrink: 0;
+}
+
+/* 선택된 카드 */
+
+.receipt .Editor .dessert-grid .DessertItem.selected {
+    background: #f5e890;
+    color: #24241f;
+}
+
+/* 모바일 */
+
+@media (max-width: 480px) {
+
+    .receipt .Editor .dessert-grid {
+        gap: 8px;
+    }
+
+    .receipt .Editor .dessert-grid .DessertItem {
+        height: 126px;
+
+        padding: 10px 4px;
+        gap: 4px;
+    }
+
+    .receipt .Editor .DessertItem .dessert-label {
+        font-size: 12px;
+    }
+
+    .receipt .Editor .DessertItem .dessert-en {
+        font-size: 9px;
+    }
+}
+
+@media (max-width: 340px) {
+
+    .receipt .Editor .dessert-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }

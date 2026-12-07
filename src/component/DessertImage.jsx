@@ -1,47 +1,87 @@
-import DessertImage from './DessertImage'
-import { dessertList } from '../util/constants'
+import { getDessertImage } from '../util/getDessertImage'
+import './DessertImage.css'
 
-const DessertItem = ({
+const DessertImage = ({
     dessertId,
-    dessertName,
-    isSelected,
-    onClick
+    size = 'md',
+    alt = ''
 }) => {
 
-    const dessert = dessertList.find(
-        (item) =>
-            Number(item.dessertId) === Number(dessertId)
-    )
+    const image = getDessertImage(dessertId)
+
+    // 페이지별 이미지 크기
+    const sizes = {
+        sm: 76,
+        md: 84,
+        lg: 170
+    }
+
+    const imageSize = sizes[size] ?? 84
 
     return (
-        <button
-            type="button"
-            className={`DessertItem ${
-                isSelected ? 'selected' : ''
-            }`}
-            aria-pressed={isSelected}
-            onClick={onClick}
+        <span
+            className={`bnd-dessert-media bnd-dessert-media--${size}`}
+            style={{
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+
+                position: 'relative',
+
+                width: `min(var(--photo-size, ${imageSize}px), 100%)`,
+                height: `var(--photo-size, ${imageSize}px)`,
+
+                maxWidth: '100%',
+
+                flexShrink: 0,
+                overflow: 'hidden',
+
+                margin: '0 auto',
+                background: 'transparent'
+            }}
         >
 
-            <span className="selected-mark">
-                {isSelected ? '✓' : ''}
-            </span>
+            {image ? (
+                <img
+                    className="bnd-dessert-photo"
+                    src={image}
+                    alt={alt}
+                    draggable={false}
+                    style={{
+                        display: 'block',
 
-            <DessertImage
-                dessertId={dessertId}
-                size="md"
-            />
+                        position: 'static',
 
-            <span className="dessert-label">
-                {dessertName}
-            </span>
+                        width: '100%',
+                        height: '100%',
 
-            <span className="dessert-en">
-                {dessert?.label}
-            </span>
+                        minWidth: 0,
+                        minHeight: 0,
 
-        </button>
+                        maxWidth: '100%',
+                        maxHeight: '100%',
+
+                        objectFit: 'contain',
+                        objectPosition: 'center',
+
+                        margin: 0,
+                        padding: 0,
+
+                        transform: 'none',
+
+                        background: 'transparent',
+
+                        pointerEvents: 'none'
+                    }}
+                />
+            ) : (
+                <span className="image-placeholder">
+                    NO IMAGE
+                </span>
+            )}
+
+        </span>
     )
 }
 
-export default DessertItem
+export default DessertImage
